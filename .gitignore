@@ -1,0 +1,11 @@
+node_modules/
+lab/
+scrollcraft/
+*.py
+*.txt
+dbg*.js
+shots*.js
+fetch*.js
+package*.json
+.scrollcraft.json
+audit.py
