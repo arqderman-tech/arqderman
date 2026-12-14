@@ -301,6 +301,7 @@ a { color: inherit; }
   .stat + .stat { border-left: 0; border-top: 1px solid var(--c-line); }
   .timeline__item { grid-template-columns: 1fr; gap: .5rem; }
   .topbar__nav { display: none; }
+  .topbar { justify-content: space-between; }
 }
 @media (max-width: 560px) {
   .obras-grid { grid-template-columns: 1fr 1fr; gap: .9rem; }
