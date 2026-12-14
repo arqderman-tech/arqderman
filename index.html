@@ -455,6 +455,25 @@ document.querySelectorAll('.filtro').forEach(function (btn) {
     if (window.clarity) { try { window.clarity('event', 'click:' + href.slice(0, 60)); } catch (err) {} }
   }, true);
 })();
+
+  // Barra de progreso de scroll (mobile)
+  (function () {
+    var bar = document.querySelector('.scroll-progress');
+    if (!bar) return;
+    var ticking = false;
+    function update() {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+      bar.style.width = pct + '%';
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { requestAnimationFrame(update); ticking = true; }
+    }, { passive: true });
+    update();
+  })();
 </script>
+<div class="scroll-progress" aria-hidden="true"></div>
 </body>
 </html>

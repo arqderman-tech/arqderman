@@ -276,6 +276,15 @@ a { color: inherit; }
   color: color-mix(in oklab, var(--c-bg) 55%, transparent);
 }
 
+/* scroll progress (mobile) */
+.scroll-progress {
+  position: fixed; left: 0; bottom: 0; height: 3px; width: 0%;
+  background: var(--c-accent); z-index: 1000; display: none;
+}
+@media (max-width: 900px) {
+  .scroll-progress { display: block; }
+}
+
 /* mobile */
 @media (max-width: 900px) {
   .perfil__card { display: none; }
