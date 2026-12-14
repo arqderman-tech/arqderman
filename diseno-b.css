@@ -72,7 +72,7 @@ a { color: inherit; }
 .hero__links li { display: inline-flex; align-items: center; gap: .45rem; }
 .hero__links a { text-decoration: none; border-bottom: 1px solid var(--c-accent); padding-bottom: .1em; transition: color .15s; }
 .hero__links a:hover { color: var(--c-accent); }
-.hero__foto { margin: 0; justify-self: end; text-align: center; will-change: transform, opacity; }
+.hero__foto { margin: 0; justify-self: end; text-align: center; will-change: transform, opacity; overflow: hidden; }
 .hero__foto img {
   width: clamp(9rem, 14vw, 13rem); aspect-ratio: 185/197; object-fit: cover;
   border: 1px solid var(--c-line);
@@ -181,6 +181,11 @@ a { color: inherit; }
   border-left: 2px solid var(--c-accent); padding-left: .9rem;
 }
 .timeline__nota em { font-style: normal; color: var(--c-accent); font-family: var(--f-mono); font-size: .85em; }
+.timeline__fotos { display: flex; gap: .6rem; margin-top: .9rem; flex-wrap: wrap; }
+.timeline__fotos img {
+  width: min(11rem, 46%); aspect-ratio: 4/3; object-fit: cover;
+  border: 1px solid var(--c-line);
+}
 
 /* obras */
 .filtros { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -274,11 +279,12 @@ a { color: inherit; }
   .hero { grid-template-columns: 1fr; }
   .hero__foto { justify-self: start; }
   .perfil__grid, .ia__grid, .formacion__grid { grid-template-columns: 1fr; }
-  .stats { grid-template-columns: 1fr 1fr; }
+  .stats { grid-template-columns: 1fr; }
+  .stat + .stat { border-left: 0; border-top: 1px solid var(--c-line); }
   .timeline__item { grid-template-columns: 1fr; gap: .5rem; }
   .topbar__nav { display: none; }
 }
 @media (max-width: 560px) {
   .obras-grid { grid-template-columns: 1fr 1fr; gap: .9rem; }
-  .stats { grid-template-columns: 1fr 1fr; }
+  .stats { grid-template-columns: 1fr; }
 }

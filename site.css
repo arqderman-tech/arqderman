@@ -170,6 +170,11 @@ main { margin-left: var(--folio-w); }
 }
 .etapa p:last-child { color: var(--sc-ink-soft); max-width: 58ch; margin: 0; }
 .etapa__trinorma { font-style: normal; color: var(--sc-accent); font-family: var(--sc-font-mono); }
+.etapa__fotos { display: flex; gap: .6rem; margin-top: .9rem; flex-wrap: wrap; }
+.etapa__fotos img {
+  width: min(11rem, 46%); aspect-ratio: 4/3; object-fit: cover;
+  border: 1px solid var(--sc-hairline);
+}
 .etapa__note { margin-top: 2rem; }
 
 .trayectoria__grid { }
