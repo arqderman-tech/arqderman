@@ -41,7 +41,7 @@ a { color: inherit; }
 .topbar__nav { display: flex; gap: 1.4rem; margin-left: auto; }
 .topbar__nav a {
   font-family: var(--f-mono); font-size: .78rem; letter-spacing: .06em;
-  text-transform: uppercase; color: var(--c-soft); text-decoration: none;
+  text-transform: uppercase; color: var(--c-ink); font-weight: 600; text-decoration: none;
   transition: color .15s;
 }
 .topbar__nav a:hover { color: var(--c-ink); }
