@@ -278,8 +278,9 @@ a { color: inherit; }
 
 /* scroll progress (mobile) */
 .scroll-progress {
-  position: fixed; left: 0; bottom: 0; height: 3px; width: 0%;
-  background: var(--c-accent); z-index: 1000; display: none;
+  position: fixed; left: 0; bottom: 0; right: 0; height: 3px;
+  background: linear-gradient(to right, var(--c-accent) var(--p, 0%), rgba(31,79,216,.18) var(--p, 0%));
+  z-index: 1000; display: none;
 }
 @media (max-width: 900px) {
   .scroll-progress { display: block; }

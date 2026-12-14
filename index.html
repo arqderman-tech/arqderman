@@ -465,7 +465,7 @@ document.querySelectorAll('.filtro').forEach(function (btn) {
       var h = document.documentElement;
       var max = h.scrollHeight - h.clientHeight;
       var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
-      bar.style.width = pct + '%';
+      bar.style.setProperty('--p', pct + '%');
       ticking = false;
     }
     window.addEventListener('scroll', function () {
