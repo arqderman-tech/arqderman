@@ -30,7 +30,7 @@ a { color: inherit; }
   position: sticky; top: 0; z-index: 50;
   display: flex; align-items: center; gap: 2rem;
   padding: .9rem clamp(1rem, 4vw, 3rem);
-  background: color-mix(in oklab, var(--c-bg) 88%, transparent);
+  background: color-mix(in oklab, var(--c-bg) 96%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--c-line);
 }
@@ -46,11 +46,13 @@ a { color: inherit; }
 }
 .topbar__nav a:hover { color: var(--c-ink); }
 .topbar__cta {
+  display: inline-flex; align-items: center; gap: .4rem;
   font-family: var(--f-mono); font-size: .78rem; letter-spacing: .06em;
   text-transform: uppercase; text-decoration: none;
   background: var(--c-accent); color: var(--c-accent-ink);
   padding: .5rem .9rem; border-radius: 999px; white-space: nowrap;
 }
+.topbar__cta .ic { width: 14px; height: 14px; }
 
 /* hero */
 .hero {
