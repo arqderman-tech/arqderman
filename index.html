@@ -252,12 +252,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <span class="section__num">04</span>
         <h2>Obras destacadas</h2>
       </div>
-      <div class="filtros" role="group" aria-label="Filtrar obras">
-        <button class="filtro is-on" data-f="all">Todas</button>
-        <button class="filtro" data-f="depaoli">DePaoli &amp; Trosce</button>
-        <button class="filtro" data-f="ph">PH Constructora</button>
-        <button class="filtro" data-f="coma">COMA S.A.</button>
-      </div>
     </div>
 
     <div class="obras-grid">
@@ -438,17 +432,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
 })();
 
-/* filtro de obras */
-document.querySelectorAll('.filtro').forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    document.querySelectorAll('.filtro').forEach(function (b) { b.classList.remove('is-on'); });
-    btn.classList.add('is-on');
-    var f = btn.dataset.f;
-    document.querySelectorAll('.obra').forEach(function (card) {
-      card.style.display = (f === 'all' || card.dataset.empresa === f) ? '' : 'none';
-    });
-  });
-});
 </script>
 
 <div class="scroll-progress" aria-hidden="true"></div>
