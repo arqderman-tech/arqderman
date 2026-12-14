@@ -49,7 +49,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <!-- HERO -->
   <section class="hero">
     <div class="hero__text">
-      <p class="kicker">Arquitecto · Rosario, Santa Fe</p>
       <h1>Del plano a la obra.<br>Del Excel a la automatización.</h1>
       <p class="hero__lede">Más de diez años en obra pública y privada,
       con conocimiento de todos los campos de la construcción: desde el
@@ -412,22 +411,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 (function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var nums = document.querySelectorAll('.stat strong[data-count]');
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (!en.isIntersecting) return;
-      io.unobserve(en.target);
-      var el = en.target, target = +el.dataset.count, t0 = null, dur = 1100;
-      function tick(t) {
-        if (!t0) t0 = t;
-        var p = Math.min(1, (t - t0) / dur);
-        var e = 1 - Math.pow(1 - p, 3);
-        el.textContent = String(Math.round(target * e));
-        if (p < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    });
-  }, { threshold: 0.4 });
-  nums.forEach(function (n) { io.observe(n); });
+  function animate(el) {
+    var target = +el.dataset.count, t0 = null, dur = 1100;
+    function tick(t) {
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = String(Math.round(target * e));
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  nums.forEach(function (n) { animate(n); });
 })();
 
 /* filtro de obras */
