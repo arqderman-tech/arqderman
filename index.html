@@ -413,7 +413,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var nums = document.querySelectorAll('.stat strong[data-count]');
   function animate(el) {
-    var target = +el.dataset.count, t0 = null, dur = 1100;
+    var target = +el.dataset.count, t0 = null, dur = 1400;
+    el.textContent = '0';
     function tick(t) {
       if (!t0) t0 = t;
       var p = Math.min(1, (t - t0) / dur);
@@ -423,7 +424,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     }
     requestAnimationFrame(tick);
   }
-  nums.forEach(function (n) { animate(n); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        animate(en.target);
+      });
+    }, { threshold: 0.2 });
+    nums.forEach(function (n) { io.observe(n); });
+  } else {
+    nums.forEach(function (n) { animate(n); });
+  }
 })();
 
 /* filtro de obras */
