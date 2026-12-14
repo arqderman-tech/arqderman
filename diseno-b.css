@@ -256,7 +256,9 @@ a { color: inherit; }
   font-family: var(--f-mono); font-size: .78rem; letter-spacing: .04em;
   color: var(--c-soft); border: 1px solid var(--c-line);
   padding: .5rem .95rem; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: .5rem;
 }
+.chip--icon .ic { color: var(--c-accent); }
 
 /* contacto */
 .contacto { background: var(--c-ink); color: var(--c-bg); padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 4vw, 3rem); }
